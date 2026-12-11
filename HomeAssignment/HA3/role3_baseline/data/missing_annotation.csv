@@ -1,0 +1,2 @@
+expression_id,batch,sentence,expression_span,context_span,target_concept,status
+EXP_10,1,The policy created a barrier to entry.,barrier to entry,The policy created a barrier to entry.,Access restriction created by a policy,missing_from_provided_batch1_table

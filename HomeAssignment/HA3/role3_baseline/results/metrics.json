@@ -1,0 +1,53 @@
+{
+  "dataset": "annotations_reference.csv",
+  "n_annotated_expressions": 21,
+  "batch_counts": {
+    "1": 11,
+    "2": 10
+  },
+  "missing_batch1_annotation": {
+    "expression_id": "EXP_10",
+    "sentence": "The policy created a barrier to entry.",
+    "included_in_metrics": false,
+    "reason": "Absent from the supplied Batch 1 annotation table; do not score against an unapproved reference label."
+  },
+  "primary_exact_match": 20,
+  "primary_agreement_rate": 0.9524,
+  "any_schema_overlap": 21,
+  "any_schema_overlap_rate": 1.0,
+  "exact_schema_set_match": 20,
+  "exact_schema_set_agreement_rate": 0.9524,
+  "outside_core_reference_primary_count": 6,
+  "outside_core_rule_primary_count": 7,
+  "error_categories": {
+    "exact_match": 19,
+    "primary_secondary_order_error": 1,
+    "primary_match_set_mismatch": 1
+  },
+  "per_batch": {
+    "1": {
+      "n": 11,
+      "primary_exact_match": 11,
+      "primary_agreement_rate": 1.0,
+      "any_schema_overlap": 11,
+      "any_schema_overlap_rate": 1.0,
+      "exact_schema_set_match": 11,
+      "exact_schema_set_agreement_rate": 1.0
+    },
+    "2": {
+      "n": 10,
+      "primary_exact_match": 9,
+      "primary_agreement_rate": 0.9,
+      "any_schema_overlap": 10,
+      "any_schema_overlap_rate": 1.0,
+      "exact_schema_set_match": 9,
+      "exact_schema_set_agreement_rate": 0.9
+    }
+  },
+  "schema_level_micro": {
+    "tp": 31,
+    "fp": 0,
+    "fn": 1
+  },
+  "interpretation": "In-sample descriptive baseline over the 21 currently supplied annotations; not a held-out estimate. Rules use expression_span only and are intentionally transparent lexical heuristics."
+}

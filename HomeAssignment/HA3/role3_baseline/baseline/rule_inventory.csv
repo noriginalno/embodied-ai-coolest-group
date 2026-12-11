@@ -1,0 +1,29 @@
+rule_id,schema,pattern,priority,description
+BURDEN_CARRY_GUILT,BURDEN,\bcarrying\b.*\bguilt\b,5,A person carrying guilt is assigned the outside-core BURDEN pattern.
+DISTANCE_SOCIAL,DISTANCE,\bdistance\s+(?:himself|herself|themselves)\s+from\b,5,Increasing social remoteness is assigned the outside-core DISTANCE pattern.
+CLEANLINESS_NAME,CLEANLINESS,\bcleared\s+(?:her|his|their)\s+name\b,5,Clearing a person's name is assigned the outside-core CLEANLINESS pattern.
+PATH_DEAD_END,PATH,\bdead\s+end\b,10,A dead end is a route with no continuation.
+PATH_ROUGH_PATCH,PATH,\brough\s+patch\b,10,A rough patch is a difficult segment on an ongoing route.
+PATH_MOVING_TOWARD,PATH,\bmoving\s+toward\b,10,Moving toward a goal profiles directed progress along a path.
+PATH_CYCLE,PATH,\bcycle\b,20,A cycle is treated as a recurring route; this is a deliberately broad cue.
+PATH_RISE_TO_POSITION,PATH,\brose\s+to\s+(?:a|the)\s+position\b,20,A rise to a destination can also evoke a trajectory toward a goal.
+PATH_THROUGH_RESISTANCE,PATH,\bthrough\s+the\s+resistance\b,20,Through profiles traversal of an obstruction.
+FORCE_PRESSURE,FORCE,\bpressure\b,10,Pressure is treated as an externally acting load or force.
+FORCE_WEIGHT,FORCE,\bweight\b,10,Weight is treated as a load exerting force.
+FORCE_PUSH_RESIST,FORCE,\bpush(?:ed)?\b|\bresistance\b,10,A push meeting resistance is treated as force interaction.
+FORCE_AGAINST_CHALLENGE,FORCE,\bagainst\s+the\s+criticism\b,20,Acting against criticism is treated as resistance to an opposing force.
+FORCE_COMPETING,FORCE,\bcompeting\s+priorities\b,20,Competing demands may be construed as opposing forces.
+CONTAINER_TRAPPED,CONTAINER,\btrapped\s+in\b,10,Trapped in profiles confinement within a bounded region.
+CONTAINER_TIGHT_SPOT,CONTAINER,\bin\s+a\s+tight\s+spot\b,10,A tight spot profiles a constrained spatial region.
+CONTAINER_CROSSED_LINE,CONTAINER,\bcrossed\s+a\s+line\b,10,A normative line is treated as a boundary that can be crossed.
+CONTAINER_OUT_OF_FAVOR,CONTAINER,\bout\s+of\s+favor\b,10,Being out of favor is treated as being outside a bounded state or region.
+CONTAINER_BARRIER,CONTAINER,\bbarrier\s+to\s+entry\b,10,An entry barrier blocks passage across a boundary.
+UPDOWN_ROSE,UP-DOWN,\brose\b,10,Rose is a vertical upward-motion cue.
+UPDOWN_FELL,UP-DOWN,\bfell\b,20,Fell is a vertical downward-motion cue.
+UPDOWN_UNDER_PRESSURE,UP-DOWN,\bunder\s+(?:enormous\s+)?pressure\b,20,Under may weakly activate vertical orientation in the pressure construction.
+BALANCE_EQUILIBRIUM,BALANCE,\bbalance\b,10,Balance explicitly names an equilibrium pattern.
+LINK_CONNECTION,LINK,\bconnected\b,10,Connected explicitly names a relation joining entities.
+LINK_SHARED_GOAL,LINK,\bcommon\s+goal\b,20,A shared goal can connect group members around one objective.
+LINK_CLOSED_RANKS,LINK,\bclosed\s+ranks\b,10,Closing ranks profiles members becoming more tightly connected.
+PART_WHOLE_FALLING_APART,PART-WHOLE,\bfalling\s+apart\b,10,Falling apart profiles a whole disintegrating into parts.
+SUPPORT_FOUNDATION,SUPPORT/FOUNDATION,\bfoundation\b|\bsolid\s+ground\b|\bhold\s+up\b|\bcollapsed\b,10,"Foundation, solid ground, holding up, and collapse invoke structural support."

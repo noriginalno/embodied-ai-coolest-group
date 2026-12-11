@@ -1,0 +1,9 @@
+﻿edge_id,source_node,relation,target_node,scope,evidence,provenance,status
+EXIT_02,S02,traverses,C07,extension_view,The traveller moves along the route.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif).",existing
+EXIT_06,S05,travels_with,S02,extension_view,The companion travels with the traveller; no assistance is implied.,Team Exit Ticket extension request; authored literal co-travel relation.,exit_ticket_addition
+EXIT_08,S06,redirects,C07,extension_view,The route changes direction at the turning point without necessarily branching.,Class 05 slides 7 and 34 (turning point); authored literal PATH relation.,exit_ticket_addition
+EXIT_09,S02,pauses_at,S07,extension_view,The traveller makes a temporary intermediate stop.,Team Exit Ticket extension request; authored temporary-stop model (no planned stop assumed).,exit_ticket_addition
+EXIT_10,S02,resumes_from,S07,extension_view,The traveller continues the journey after the pause.,Team Exit Ticket extension request; authored temporary-stop model (no planned stop assumed).,exit_ticket_addition
+EXIT_11,C07,branches_at,S08,extension_view,The route reaches a junction with two available branches.,Class 05 slide 7 (crossroads); authored fork model for the team Exit Ticket.,exit_ticket_addition
+EXIT_12,S08,offers,S09,extension_view,"Route A is one available branch, not necessarily chosen.",Class 05 slide 7 (crossroads); authored fork model for the team Exit Ticket.,exit_ticket_addition
+EXIT_13,S08,offers,S10,extension_view,"Route B is the distinct alternative, not necessarily chosen.",Class 05 slide 7 (crossroads); authored fork model for the team Exit Ticket.,exit_ticket_addition

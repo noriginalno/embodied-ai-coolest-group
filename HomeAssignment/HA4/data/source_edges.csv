@@ -1,0 +1,59 @@
+﻿case_id,edge_id,source_node,relation,target_node,scope,evidence,provenance
+C01,C01_S01,traveller,traverses,route,selected,A traveller moves along a route.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C01,C01_S02,route,leads_to,goal,selected,The route leads to a destination.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C01,C01_S03,traveller,reaches,turn,selected,The traveller arrives at a bend in the route.,Class 05 slides 7 and 34 (turning point); authored literal PATH relation.
+C01,C01_S04,turn,redirects,route,selected,The route continues in a different direction after the bend; no choice is implied.,Class 05 slides 7 and 34 (turning point); authored literal PATH relation.
+C02,C02_S01,traveller,starts_at,origin,selected,A journey begins at a starting point.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C02,C02_S02,traveller,traverses,route,selected,A traveller follows a route.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C02,C02_S03,route,leads_to,goal,selected,The route leads to a destination.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C02,C02_S04,marker,marks_progress_on,route,selected,A milestone indicates distance or progress along the route.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C02,C02_S05,obstacle,hinders,route,selected,An obstacle makes travel along the route harder; it need not make travel impossible.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C03,C03_S01,agent,traverses,route,selected,A traveller follows a route.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C03,C03_S02,route,leads_to,goal,selected,The route leads to a destination.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C03,C03_S03,obstacle,blocks,route,selected,A roadblock prevents passage along this route.,Class 05 slides 10 and 31 (roadblock as a blocked route).
+C03,C03_S04,agent,pursues,subgoal,selected,The traveller heads for a waypoint before the final destination.,Class 05 slide 31 (subgoal/alternative-route example); authored waypoint model.
+C04,C04_S01,traveller,approaches,fork,selected,The traveller approaches a junction before selecting a branch.,Class 05 slide 7 (crossroads); authored fork model for the team Exit Ticket.
+C04,C04_S02,fork,offers,route_a,selected,Route A is one branch leaving the junction.,Class 05 slide 7 (crossroads); authored fork model for the team Exit Ticket.
+C04,C04_S03,fork,offers,route_b,selected,Route B is a different branch leaving the same junction.,Class 05 slide 7 (crossroads); authored fork model for the team Exit Ticket.
+C04,C04_S04,traveller,chooses,route_a,selected,In the source scenario the traveller selects one branch; the second remains an alternative.,Class 05 slide 7 (crossroads); authored fork model for the team Exit Ticket.
+C05,C05_S01,traveller,traverses,route,selected,A traveller progresses along a route.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C05,C05_S02,route,leads_to,destination,selected,The route leads to a destination.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C05,C05_S03,obstacle,slows,route,selected,The obstacle reduces the speed of travel without ending it.,"Team “Два графа.pdf”, p. 1 (obstacle hinders travel); authored slowdown variant."
+C05,C05_S04,companion,travels_with,traveller,selected,A second traveller accompanies the first along the route; shared travel does not imply assistance.,Team Exit Ticket extension request; authored literal co-travel relation.
+C06,C06_S01,traveller,traverses,route,selected,A traveller follows a route.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C06,C06_S02,traveller,pauses_at,stopover,selected,"Movement is interrupted at an intermediate point, not at the destination.",Team Exit Ticket extension request; authored temporary-stop model (no planned stop assumed).
+C06,C06_S03,traveller,resumes_from,stopover,selected,The traveller continues the same journey after the pause.,Team Exit Ticket extension request; authored temporary-stop model (no planned stop assumed).
+C06,C06_S04,obstacle,delays,route,selected,The obstacle temporarily delays travel without changing the destination.,"Team “Два графа.pdf”, p. 1 (obstacle hinders travel); authored temporary-delay variant."
+C06,C06_S05,route,leads_to,destination,selected,The route still leads to the original destination.,"Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif)."
+C07,C07_S01,group,exerts_force_on,person,selected,A pusher applies a contact force to a body.,Class 05 slides 28 and 34 (FORCE motif); authored physical push model.
+C07,C07_S02,person,changes_position,position,selected,"In the selected scenario the push displaces the body, changing its spatial position.",Class 05 slides 28 and 34 (FORCE motif); authored physical push model.
+C07,C07_S03,resistance,opposes,force,selected,An opposing force acts against the applied push.,Class 05 slides 28 and 34 (FORCE motif); authored physical push model.
+C07,C07_S04,force,overcomes,resistance,selected,"When the push is sufficient to overcome opposition, the body can move; this is conditional, not a claim that opposition is absent.",Class 05 slides 28 and 34 (FORCE motif); authored physical push model.
+C08,C08_S01,force_source,exerts_pressure_on,person,selected,A load pressing against a body creates contact pressure.,Class 05 slide 27 (pressure contrast); authored literal mechanics model.
+C08,C08_S02,pressure,constrains,choice,selected,In this constrained-contact setup the applied load can restrict the body’s movement.,Class 05 slide 27 (pressure contrast); authored literal mechanics model.
+C08,C08_S03,person,resists,pressure,selected,The loaded body can oppose compression with a mechanical reaction.,Class 05 slide 27 (pressure contrast); authored literal mechanics model.
+C08,C08_S04,pressure,requires_greater_counterforce,resistance,selected,"For a fixed loaded area, higher pressure requires a larger opposing force to resist compression.",Class 05 slide 27 (pressure contrast); authored literal mechanics model.
+C09,C09_S01,boundary,encloses,interior,selected,The container boundary separates the enclosed region from the outside.,Class 05 slide 34 (CONTAINER motif); authored literal enclosure model.
+C09,C09_S02,person,enters,interior,selected,A moving entity crosses into the enclosed region through an opening.,Class 05 slide 34 (CONTAINER motif); authored literal enclosure model.
+C09,C09_S03,member,is_inside,interior,selected,"The contained entity occupies the interior; this is a spatial relation, not social membership.",Class 05 slide 34 (CONTAINER motif); authored literal enclosure model.
+C09,C09_S04,boundary,keeps_out,outsider,selected,The closed boundary prevents the external entity from crossing into the interior.,Class 05 slide 34 (CONTAINER motif); authored literal enclosure model.
+C10,C10_S01,stain,marks,surface,selected,The stain leaves a visible trace on the material surface.,"Class 05 slide 26 (contamination, removal and clean state); authored physical graph."
+C10,C10_S02,stain,contaminates,surface,selected,The stain is foreign material deposited on the surface; the visible trace alone is not the contamination.,"Class 05 slide 26 (contamination, removal and clean state); authored physical graph."
+C10,C10_S03,cleaner,removes,stain,selected,The cleaning agent lifts the stain deposit.,"Class 05 slide 26 (contamination, removal and clean state); authored physical graph."
+C10,C10_S04,cleaning,restores,clean_surface,selected,Successful cleaning restores the surface to a clean state.,"Class 05 slide 26 (contamination, removal and clean state); authored physical graph."
+C11,C11_S01,weights,exert_force_on,beam,selected,The two weights load opposite sides of the beam.,Class 05 slide 25 (BALANCE motif); authored model of a symmetric beam balance.
+C11,C11_S02,fulcrum,supports,beam,selected,The fulcrum supports the beam at its pivot.,Class 05 slide 25 (BALANCE motif); authored model of a symmetric beam balance.
+C11,C11_S03,unequal_weights,create,tilt,selected,"With equal moment arms, unequal opposing loads produce a net torque and tip the beam.",Class 05 slide 25 (BALANCE motif); authored model of a symmetric beam balance.
+C11,C11_S04,equal_weights,produce,equilibrium,selected,"With equal moment arms, equal opposing loads cancel the torques; the idealized beam balances.",Class 05 slide 25 (BALANCE motif); authored model of a symmetric beam balance.
+C14,C14_S01,load,exerts_force_on,beam,selected,Loads exert downward forces on the two sides of the beam.,Class 05 slide 25 (BALANCE motif); authored model of a symmetric beam balance.
+C14,C14_S02,load,causes,tilt,selected,"With equal moment arms, the unequal loads produce a net torque.",Class 05 slide 25 (BALANCE motif); authored model of a symmetric beam balance.
+C14,C14_S03,fulcrum,supports,beam,selected,The fulcrum supports the beam at its pivot.,Class 05 slide 25 (BALANCE motif); authored model of a symmetric beam balance.
+C14,C14_S04,tilt,is_toward,heavy_side,selected,"On the equal-arm balance, the more heavily loaded side goes down; the beam does not translate toward the load.",Class 05 slide 25 (BALANCE motif); authored model of a symmetric beam balance.
+C12,C12_S01,stain,marks,surface,selected,The stain leaves a visible trace on the material surface.,"Class 05 slide 26 (contamination, removal and clean state); authored physical graph."
+C12,C12_S02,stain,contaminates,surface,selected,The stain is foreign material deposited on the surface; the visible trace alone is not the contamination.,"Class 05 slide 26 (contamination, removal and clean state); authored physical graph."
+C12,C12_S03,cleaner,removes,stain,selected,The cleaning agent lifts the stain deposit.,"Class 05 slide 26 (contamination, removal and clean state); authored physical graph."
+C12,C12_S04,cleaning,restores,clean_surface,selected,Successful cleaning restores the surface to a clean state.,"Class 05 slide 26 (contamination, removal and clean state); authored physical graph."
+C13,C13_S01,fluid,exerts_force_on,wall,selected,"The fluid exerts a normal force on the wall; pressure is force per unit area, not the force itself.",Class 05 slide 27 (pressure contrast); authored literal mechanics model.
+C13,C13_S02,pressure,acts_on,wall,selected,The tank wall is the surface at which the fluid pressure acts.,Class 05 slide 27 (pressure contrast); authored literal mechanics model.
+C13,C13_S03,gauge,measures,pressure,selected,"The gauge is a measuring instrument, not the person who reads it.",Class 05 slide 27 (pressure contrast); authored literal mechanics model.
+C13,C13_S04,tank,contains,fluid,selected,The tank physically encloses the fluid.,Class 05 slide 27 (pressure contrast); authored literal mechanics model.

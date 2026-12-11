@@ -1,0 +1,9 @@
+﻿node_id,label,node_type,status
+S02,Traveller,agent,existing
+C07,Route,trajectory,existing
+S05,Companion,co_traveller,exit_ticket_addition
+S06,Turning point,direction_change,exit_ticket_addition
+S07,Temporary intermediate stop / stopover,temporary_pause,exit_ticket_addition
+S08,Fork / crossroads,junction,exit_ticket_addition
+S09,Alternative route A,alternative_path,exit_ticket_addition
+S10,Alternative route B,alternative_path,exit_ticket_addition

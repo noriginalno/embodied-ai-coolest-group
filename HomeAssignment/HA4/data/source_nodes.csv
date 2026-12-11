@@ -1,0 +1,75 @@
+﻿case_id,node_id,label,node_type
+C01,traveller,traveller,agent
+C01,route,route,trajectory
+C01,goal,destination,endpoint
+C01,turn,turning point / bend,direction_change
+C01,milestone,milestone,progress_marker
+C02,traveller,traveller,agent
+C02,origin,starting point,origin
+C02,route,route,trajectory
+C02,goal,destination,endpoint
+C02,marker,milestone,progress_marker
+C02,obstacle,obstacle,impediment
+C03,agent,traveller,agent
+C03,route,route,trajectory
+C03,goal,destination,endpoint
+C03,obstacle,roadblock,impediment
+C03,subgoal,intermediate waypoint,waypoint
+C04,traveller,traveller,agent
+C04,fork,fork / crossroads,junction
+C04,route_a,route A,alternative_path
+C04,route_b,route B,alternative_path
+C04,destination,destination,endpoint
+C05,traveller,traveller,agent
+C05,route,route,trajectory
+C05,destination,destination,endpoint
+C05,obstacle,obstacle,impediment
+C05,companion,companion,co_traveller
+C06,traveller,traveller,agent
+C06,route,route,trajectory
+C06,stopover,stopover / intermediate stop,temporary_pause
+C06,obstacle,obstacle,impediment
+C06,destination,destination,endpoint
+C07,group,pusher,agent
+C07,person,body being pushed,recipient
+C07,force,applied push,force
+C07,resistance,opposing force,counterforce
+C07,position,spatial position,state
+C08,force_source,external load,force_source
+C08,person,loaded body,recipient
+C08,pressure,contact pressure,physical_condition
+C08,choice,range of motion,state
+C08,resistance,mechanical resistance,counterforce
+C09,boundary,physical container boundary,boundary
+C09,interior,enclosed region,interior
+C09,person,entering entity,agent
+C09,member,contained entity,occupant
+C09,outsider,external entity,external_entity
+C10,stain,stain deposit,contaminant
+C10,surface,material surface,surface
+C10,cleaner,cleaning agent,agent
+C10,cleaning,cleaning process,process
+C10,clean_surface,clean surface state,result
+C11,weights,opposing weights,force_source
+C11,beam,equal-arm beam,system
+C11,fulcrum,fulcrum,support
+C11,tilt,tilt,imbalance
+C11,equilibrium,equilibrium,balanced_state
+C11,unequal_weights,unequal opposing loads,condition
+C11,equal_weights,equal opposing loads,condition
+C14,load,unequal opposing loads,force_source
+C14,beam,equal-arm beam,system
+C14,fulcrum,fulcrum,support
+C14,tilt,tilt,imbalance
+C14,level,level position,balanced_state
+C14,heavy_side,more heavily loaded side,directional_result
+C12,stain,stain deposit,contaminant
+C12,surface,material surface,surface
+C12,cleaner,cleaning agent,agent
+C12,cleaning,cleaning process,process
+C12,clean_surface,clean surface state,result
+C13,fluid,fluid,physical_agent
+C13,pressure,fluid pressure,physical_condition
+C13,wall,tank wall,boundary
+C13,tank,tank,container
+C13,gauge,pressure gauge,instrument

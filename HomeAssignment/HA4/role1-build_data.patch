@@ -1,0 +1,242 @@
+--- a/build_data.py
++++ b/build_data.py
+@@ -1,0 +2 @@
++import argparse
+@@ -10,0 +12,26 @@
++
++PATH_BASE = 'Team “Два графа.pdf”, p. 1 (source graph); Class 05 slide 10 (PATH motif).'
++PATH_TURN = 'Class 05 slides 7 and 34 (turning point); authored literal PATH relation.'
++PATH_FORK = 'Class 05 slide 7 (crossroads); authored fork model for the team Exit Ticket.'
++PATH_COMPANION = 'Team Exit Ticket extension request; authored literal co-travel relation.'
++PATH_STOP = 'Team Exit Ticket extension request; authored temporary-stop model (no planned stop assumed).'
++FORCE_PUSH = 'Class 05 slides 28 and 34 (FORCE motif); authored physical push model.'
++FORCE_PRESSURE = 'Class 05 slide 27 (pressure contrast); authored literal mechanics model.'
++CONTAINER = 'Class 05 slide 34 (CONTAINER motif); authored literal enclosure model.'
++BALANCE = 'Class 05 slide 25 (BALANCE motif); authored model of a symmetric beam balance.'
++
++# Same physical source for the coherent and deliberately inapt cleanliness mappings.
++CLEANLINESS_NODES = [
++    ('stain', 'stain deposit', 'contaminant'),
++    ('surface', 'material surface', 'surface'),
++    ('cleaner', 'cleaning agent', 'agent'),
++    ('cleaning', 'cleaning process', 'process'),
++    ('clean_surface', 'clean surface state', 'result'),
++]
++CLEANLINESS_SOURCE = 'Class 05 slide 26 (contamination, removal and clean state); authored physical graph.'
++CLEANLINESS_EDGES = [
++    ('stain', 'marks', 'surface', 'The stain leaves a visible trace on the material surface.', CLEANLINESS_SOURCE),
++    ('stain', 'contaminates', 'surface', 'The stain is foreign material deposited on the surface; the visible trace alone is not the contamination.', CLEANLINESS_SOURCE),
++    ('cleaner', 'removes', 'stain', 'The cleaning agent lifts the stain deposit.', CLEANLINESS_SOURCE),
++    ('cleaning', 'restores', 'clean_surface', 'Successful cleaning restores the surface to a clean state.', CLEANLINESS_SOURCE),
++]
+@@ -22 +49 @@
+-    for i, e in enumerate(sedges,1):
++    for i, (src, relation, dst, evidence, source_provenance) in enumerate(sedges,1):
+@@ -24,2 +51,2 @@
+-        source_edges.append({'case_id':cid,'edge_id':edge_id,'source_node':e[0],'relation':e[1],
+-                             'target_node':e[2],'scope':'selected','evidence':e[3], 'provenance':provenance})
++        source_edges.append({'case_id':cid,'edge_id':edge_id,'source_node':src,'relation':relation,
++                             'target_node':dst,'scope':'selected','evidence':evidence, 'provenance':source_provenance})
+@@ -43,2 +70,5 @@
+- [('traveller','traveller','agent'),('route','route','trajectory'),('goal','destination','endpoint'),('turn','turning point','decision_point'),('milestone','milestone','progress_marker')],
+- [('traveller','traverses','route','A traveller moves along a route.'),('route','leads_to','goal','A route is directed toward a destination.'),('traveller','reaches','turn','The traveller reaches a decision point.'),('turn','redirects','route','A turning point changes the route direction.')],
++ [('traveller','traveller','agent'),('route','route','trajectory'),('goal','destination','endpoint'),('turn','turning point / bend','direction_change'),('milestone','milestone','progress_marker')],
++ [('traveller','traverses','route','A traveller moves along a route.',PATH_BASE),
++  ('route','leads_to','goal','The route leads to a destination.',PATH_BASE),
++  ('traveller','reaches','turn','The traveller arrives at a bend in the route.',PATH_TURN),
++  ('turn','redirects','route','The route continues in a different direction after the bend; no choice is implied.',PATH_TURN)],
+@@ -56 +86,5 @@
+- [('traveller','starts_at','origin','A journey begins at a starting point.'),('traveller','traverses','route','A traveller follows a route.'),('route','leads_to','goal','The route leads to a destination.'),('marker','marks_progress_on','route','A milestone marks progress.'),('obstacle','blocks','route','An obstacle blocks movement.')],
++ [('traveller','starts_at','origin','A journey begins at a starting point.',PATH_BASE),
++  ('traveller','traverses','route','A traveller follows a route.',PATH_BASE),
++  ('route','leads_to','goal','The route leads to a destination.',PATH_BASE),
++  ('marker','marks_progress_on','route','A milestone indicates distance or progress along the route.',PATH_BASE),
++  ('obstacle','hinders','route','An obstacle makes travel along the route harder; it need not make travel impossible.',PATH_BASE)],
+@@ -67,2 +101,5 @@
+- [('agent','traveller','agent'),('route','route','trajectory'),('goal','goal','endpoint'),('obstacle','roadblock','impediment'),('subgoal','subgoal','milestone')],
+- [('agent','traverses','route','An agent follows a route.'),('route','leads_to','goal','A route leads to a goal.'),('obstacle','blocks','route','A roadblock prevents movement.'),('agent','pursues','subgoal','The traveller pursues an intermediate goal.')],
++ [('agent','traveller','agent'),('route','route','trajectory'),('goal','destination','endpoint'),('obstacle','roadblock','impediment'),('subgoal','intermediate waypoint','waypoint')],
++ [('agent','traverses','route','A traveller follows a route.',PATH_BASE),
++  ('route','leads_to','goal','The route leads to a destination.',PATH_BASE),
++  ('obstacle','blocks','route','A roadblock prevents passage along this route.','Class 05 slides 10 and 31 (roadblock as a blocked route).'),
++  ('agent','pursues','subgoal','The traveller heads for a waypoint before the final destination.','Class 05 slide 31 (subgoal/alternative-route example); authored waypoint model.')],
+@@ -80 +117,4 @@
+- [('traveller','approaches','fork','A traveller reaches a junction.'),('fork','offers','route_a','A fork offers one route.'),('fork','offers','route_b','A fork offers another route.'),('traveller','chooses','route_a','A traveller chooses a route.')],
++ [('traveller','approaches','fork','The traveller approaches a junction before selecting a branch.',PATH_FORK),
++  ('fork','offers','route_a','Route A is one branch leaving the junction.',PATH_FORK),
++  ('fork','offers','route_b','Route B is a different branch leaving the same junction.',PATH_FORK),
++  ('traveller','chooses','route_a','In the source scenario the traveller selects one branch; the second remains an alternative.',PATH_FORK)],
+@@ -91,2 +131,5 @@
+- [('traveller','traveller','agent'),('route','route','trajectory'),('destination','destination','endpoint'),('obstacle','obstacle','impediment'),('companion','companion','supporter')],
+- [('traveller','traverses','route','A traveller progresses along a route.'),('route','leads_to','destination','The route leads to a destination.'),('obstacle','slows','route','An obstacle slows movement.'),('companion','travels_with','traveller','A companion accompanies the traveller.')],
++ [('traveller','traveller','agent'),('route','route','trajectory'),('destination','destination','endpoint'),('obstacle','obstacle','impediment'),('companion','companion','co_traveller')],
++ [('traveller','traverses','route','A traveller progresses along a route.',PATH_BASE),
++  ('route','leads_to','destination','The route leads to a destination.',PATH_BASE),
++  ('obstacle','slows','route','The obstacle reduces the speed of travel without ending it.','Team “Два графа.pdf”, p. 1 (obstacle hinders travel); authored slowdown variant.'),
++  ('companion','travels_with','traveller','A second traveller accompanies the first along the route; shared travel does not imply assistance.',PATH_COMPANION)],
+@@ -104 +147,5 @@
+- [('traveller','traverses','route','A traveller follows a route.'),('traveller','pauses_at','stopover','A traveller pauses at an intermediate stop.'),('traveller','resumes_from','stopover','A traveller resumes after the stop.'),('obstacle','delays','route','An obstacle delays progress.'),('route','leads_to','destination','The route still leads to the destination.')],
++ [('traveller','traverses','route','A traveller follows a route.',PATH_BASE),
++  ('traveller','pauses_at','stopover','Movement is interrupted at an intermediate point, not at the destination.',PATH_STOP),
++  ('traveller','resumes_from','stopover','The traveller continues the same journey after the pause.',PATH_STOP),
++  ('obstacle','delays','route','The obstacle temporarily delays travel without changing the destination.','Team “Два графа.pdf”, p. 1 (obstacle hinders travel); authored temporary-delay variant.'),
++  ('route','leads_to','destination','The route still leads to the original destination.',PATH_BASE)],
+@@ -115,2 +162,5 @@
+- [('group','force source / group','agent'),('person','recipient','recipient'),('force','socially modelled force','force'),('resistance','resistance','counterforce'),('position','position','state')],
+- [('group','exerts_force_on','person','A force source acts on a recipient.'),('force','changes_state_of','person','Force changes the recipient state.'),('resistance','opposes','force','Resistance counters applied force.'),('force','overcomes','resistance','A stronger force can overcome resistance.')],
++ [('group','pusher','agent'),('person','body being pushed','recipient'),('force','applied push','force'),('resistance','opposing force','counterforce'),('position','spatial position','state')],
++ [('group','exerts_force_on','person','A pusher applies a contact force to a body.',FORCE_PUSH),
++  ('person','changes_position','position','In the selected scenario the push displaces the body, changing its spatial position.',FORCE_PUSH),
++  ('resistance','opposes','force','An opposing force acts against the applied push.',FORCE_PUSH),
++  ('force','overcomes','resistance','When the push is sufficient to overcome opposition, the body can move; this is conditional, not a claim that opposition is absent.',FORCE_PUSH)],
+@@ -127,2 +177,5 @@
+- [('force_source','external force','agent'),('person','person under force','recipient'),('pressure','pressure','force'),('choice','available choice','state'),('resistance','resistance','counterforce')],
+- [('force_source','exerts_pressure_on','person','External pressure acts on a person.'),('pressure','constrains','choice','Pressure narrows available choices.'),('person','resists','pressure','A person may resist pressure.'),('pressure','increases_cost_of','resistance','Resistance may become harder under pressure.')],
++ [('force_source','external load','force_source'),('person','loaded body','recipient'),('pressure','contact pressure','physical_condition'),('choice','range of motion','state'),('resistance','mechanical resistance','counterforce')],
++ [('force_source','exerts_pressure_on','person','A load pressing against a body creates contact pressure.',FORCE_PRESSURE),
++  ('pressure','constrains','choice','In this constrained-contact setup the applied load can restrict the body’s movement.',FORCE_PRESSURE),
++  ('person','resists','pressure','The loaded body can oppose compression with a mechanical reaction.',FORCE_PRESSURE),
++  ('pressure','requires_greater_counterforce','resistance','For a fixed loaded area, higher pressure requires a larger opposing force to resist compression.',FORCE_PRESSURE)],
+@@ -139,2 +192,5 @@
+- [('boundary','container boundary','boundary'),('interior','inside region','interior'),('person','entrant','agent'),('member','member','member'),('outsider','outsider','nonmember')],
+- [('boundary','encloses','interior','A boundary separates inside from outside.'),('person','enters','interior','An entity can enter a container.'),('member','belongs_within','interior','Members are inside the container.'),('boundary','excludes','outsider','A boundary can exclude outsiders.')],
++ [('boundary','physical container boundary','boundary'),('interior','enclosed region','interior'),('person','entering entity','agent'),('member','contained entity','occupant'),('outsider','external entity','external_entity')],
++ [('boundary','encloses','interior','The container boundary separates the enclosed region from the outside.',CONTAINER),
++  ('person','enters','interior','A moving entity crosses into the enclosed region through an opening.',CONTAINER),
++  ('member','is_inside','interior','The contained entity occupies the interior; this is a spatial relation, not social membership.',CONTAINER),
++  ('boundary','keeps_out','outsider','The closed boundary prevents the external entity from crossing into the interior.',CONTAINER)],
+@@ -151,2 +207 @@
+- [('stain','stain','contaminant'),('surface','surface','surface'),('cleaner','cleaning agent','agent'),('cleaning','cleaning process','process'),('clean_surface','clean surface','result')],
+- [('stain','marks','surface','A stain marks a surface.'),('stain','contaminates','surface','A stain contaminates a surface.'),('cleaner','removes','stain','Cleaning removes the stain.'),('cleaning','restores','clean_surface','Cleaning restores a clean state.')],
++ CLEANLINESS_NODES, CLEANLINESS_EDGES,
+@@ -163,2 +218,5 @@
+- [('weights','weights','force_source'),('beam','beam','system'),('fulcrum','fulcrum','support'),('tilt','tilt','imbalance'),('equilibrium','equilibrium','balanced_state'),('unequal_weights','unequal weights','condition'),('equal_weights','equal weights','condition')],
+- [('weights','exert_force_on','beam','Weights act on a beam.'),('fulcrum','supports','beam','A fulcrum supports the system.'),('unequal_weights','create','tilt','Unequal weights create a tilt.'),('equal_weights','produce','equilibrium','Equal weights produce equilibrium.')],
++ [('weights','opposing weights','force_source'),('beam','equal-arm beam','system'),('fulcrum','fulcrum','support'),('tilt','tilt','imbalance'),('equilibrium','equilibrium','balanced_state'),('unequal_weights','unequal opposing loads','condition'),('equal_weights','equal opposing loads','condition')],
++ [('weights','exert_force_on','beam','The two weights load opposite sides of the beam.',BALANCE),
++  ('fulcrum','supports','beam','The fulcrum supports the beam at its pivot.',BALANCE),
++  ('unequal_weights','create','tilt','With equal moment arms, unequal opposing loads produce a net torque and tip the beam.',BALANCE),
++  ('equal_weights','produce','equilibrium','With equal moment arms, equal opposing loads cancel the torques; the idealized beam balances.',BALANCE)],
+@@ -175,2 +233,5 @@
+- [('load','unequal load','force_source'),('beam','beam','system'),('fulcrum','fulcrum','support'),('tilt','tilt','imbalance'),('level','level position','balanced_state'),('heavy_side','heavy side','directional_result')],
+- [('load','exerts_force_on','beam','A load exerts force on a beam.'),('load','causes','tilt','Unequal loading causes a tilt.'),('fulcrum','supports','beam','A fulcrum supports the beam.'),('tilt','moves_toward','heavy_side','A tilted beam moves toward the heavier side.')],
++ [('load','unequal opposing loads','force_source'),('beam','equal-arm beam','system'),('fulcrum','fulcrum','support'),('tilt','tilt','imbalance'),('level','level position','balanced_state'),('heavy_side','more heavily loaded side','directional_result')],
++ [('load','exerts_force_on','beam','Loads exert downward forces on the two sides of the beam.',BALANCE),
++  ('load','causes','tilt','With equal moment arms, the unequal loads produce a net torque.',BALANCE),
++  ('fulcrum','supports','beam','The fulcrum supports the beam at its pivot.',BALANCE),
++  ('tilt','is_toward','heavy_side','On the equal-arm balance, the more heavily loaded side goes down; the beam does not translate toward the load.',BALANCE)],
+@@ -187,2 +248 @@
+- [('stain','stain','contaminant'),('surface','surface','surface'),('cleaner','cleaner','agent'),('cleaning','cleaning','process'),('clean_surface','clean surface','result')],
+- [('stain','marks','surface','A stain marks a surface.'),('stain','contaminates','surface','A stain contaminates a surface.'),('cleaner','removes','stain','Cleaning removes a stain.'),('cleaning','restores','clean_surface','Cleaning restores a clean surface.')],
++ CLEANLINESS_NODES, CLEANLINESS_EDGES,
+@@ -199,2 +259,5 @@
+- [('fluid','fluid','physical_agent'),('pressure','pressure','physical_force'),('wall','tank wall','boundary'),('tank','tank','container'),('gauge','pressure gauge','instrument')],
+- [('fluid','exerts_force_on','wall','Fluid pressure acts on the tank wall.'),('pressure','acts_on','wall','Pressure acts on the wall.'),('gauge','measures','pressure','The gauge measures pressure.'),('tank','contains','fluid','The tank contains the fluid.')],
++ [('fluid','fluid','physical_agent'),('pressure','fluid pressure','physical_condition'),('wall','tank wall','boundary'),('tank','tank','container'),('gauge','pressure gauge','instrument')],
++ [('fluid','exerts_force_on','wall','The fluid exerts a normal force on the wall; pressure is force per unit area, not the force itself.',FORCE_PRESSURE),
++  ('pressure','acts_on','wall','The tank wall is the surface at which the fluid pressure acts.',FORCE_PRESSURE),
++  ('gauge','measures','pressure','The gauge is a measuring instrument, not the person who reads it.',FORCE_PRESSURE),
++  ('tank','contains','fluid','The tank physically encloses the fluid.',FORCE_PRESSURE)],
+@@ -227 +290,2 @@
+-# Exit ticket source graph extension: existing PATH graph + 4 requested concepts.
++# Compact Exit Ticket view of the existing PATH graph, with both fork branches explicit.
++# Keep the draft's IDs; the gaps are the base-graph relations outside this view.
+@@ -229,12 +293,8 @@
+- {'node_id':'S02','label':'Traveller','node_type':'agent','status':'existing'},
+- {'node_id':'C07','label':'Route','node_type':'trajectory','status':'existing'},
+- {'node_id':'C01','label':'Starting point','node_type':'origin','status':'existing'},
+- {'node_id':'C13','label':'Destination','node_type':'endpoint','status':'existing'},
+- {'node_id':'S03','label':'Road milestone','node_type':'progress_marker','status':'existing'},
+- {'node_id':'S04','label':'Obstacle','node_type':'impediment','status':'existing'},
+- {'node_id':'S05','label':'Companion','node_type':'co_traveller','status':'exit_ticket_addition'},
+- {'node_id':'S06','label':'Turning point','node_type':'direction_change','status':'exit_ticket_addition'},
+- {'node_id':'S07','label':'Stopover / intermediate stop','node_type':'temporary_pause','status':'exit_ticket_addition'},
+- {'node_id':'S08','label':'Fork / crossroads','node_type':'junction','status':'exit_ticket_addition'},
+- {'node_id':'S09','label':'Alternative route A','node_type':'alternative_path','status':'exit_ticket_addition'},
+- {'node_id':'S10','label':'Alternative route B','node_type':'alternative_path','status':'exit_ticket_addition'},
++  {'node_id':'S02','label':'Traveller','node_type':'agent','status':'existing'},
++  {'node_id':'C07','label':'Route','node_type':'trajectory','status':'existing'},
++  {'node_id':'S05','label':'Companion','node_type':'co_traveller','status':'exit_ticket_addition'},
++  {'node_id':'S06','label':'Turning point','node_type':'direction_change','status':'exit_ticket_addition'},
++  {'node_id':'S07','label':'Temporary intermediate stop / stopover','node_type':'temporary_pause','status':'exit_ticket_addition'},
++  {'node_id':'S08','label':'Fork / crossroads','node_type':'junction','status':'exit_ticket_addition'},
++  {'node_id':'S09','label':'Alternative route A','node_type':'alternative_path','status':'exit_ticket_addition'},
++  {'node_id':'S10','label':'Alternative route B','node_type':'alternative_path','status':'exit_ticket_addition'},
+@@ -243,13 +303,8 @@
+- ('S02','starts_at','C01','Traveller begins at the starting point.','existing'),
+- ('S02','traverses','C07','Traveller moves along the route.','existing'),
+- ('C07','leads_to','C13','The route leads to the destination.','existing'),
+- ('S04','blocks','C07','An obstacle blocks movement along the route.','existing'),
+- ('S03','marks_progress_on','C07','A milestone marks progress along the route.','existing'),
+- ('S05','travels_with','S02','A companion accompanies the traveller.','exit_ticket_addition'),
+- ('S02','reaches','S06','The traveller reaches a turning point.','exit_ticket_addition'),
+- ('S06','changes_direction_of','C07','A turning point changes the direction of the route.','exit_ticket_addition'),
+- ('S02','pauses_at','S07','The traveller makes an intermediate stop.','exit_ticket_addition'),
+- ('S02','resumes_from','S07','The traveller continues after the stopover.','exit_ticket_addition'),
+- ('C07','branches_at','S08','The route splits at a fork.','exit_ticket_addition'),
+- ('S08','offers','S09','The fork provides one alternative route.','exit_ticket_addition'),
+- ('S08','offers','S10','The fork provides another alternative route.','exit_ticket_addition'),
++  ('EXIT_02','S02','traverses','C07','The traveller moves along the route.','existing',PATH_BASE),
++  ('EXIT_06','S05','travels_with','S02','The companion travels with the traveller; no assistance is implied.','exit_ticket_addition',PATH_COMPANION),
++  ('EXIT_08','S06','redirects','C07','The route changes direction at the turning point without necessarily branching.','exit_ticket_addition',PATH_TURN),
++  ('EXIT_09','S02','pauses_at','S07','The traveller makes a temporary intermediate stop.','exit_ticket_addition',PATH_STOP),
++  ('EXIT_10','S02','resumes_from','S07','The traveller continues the journey after the pause.','exit_ticket_addition',PATH_STOP),
++  ('EXIT_11','C07','branches_at','S08','The route reaches a junction with two available branches.','exit_ticket_addition',PATH_FORK),
++  ('EXIT_12','S08','offers','S09','Route A is one available branch, not necessarily chosen.','exit_ticket_addition',PATH_FORK),
++  ('EXIT_13','S08','offers','S10','Route B is the distinct alternative, not necessarily chosen.','exit_ticket_addition',PATH_FORK),
+@@ -282,19 +337,36 @@
+-write_csv(ROOT/'data/cases.csv', cases)
+-# Split node and edge records for clean graph CSVs.
+-write_csv(ROOT/'data/source_nodes.csv', [r for r in source_edges if 'node_id' in r])
+-write_csv(ROOT/'data/source_edges.csv', [r for r in source_edges if 'edge_id' in r])
+-write_csv(ROOT/'data/target_nodes.csv', [r for r in target_edges if 'node_id' in r])
+-write_csv(ROOT/'data/target_edges.csv', [r for r in target_edges if 'edge_id' in r])
+-write_csv(ROOT/'data/mappings.csv', mappings)
+-write_csv(ROOT/'data/edge_tests.csv', edge_tests)
+-write_csv(ROOT/'data/exit_ticket_source_nodes.csv', exit_nodes)
+-write_csv(ROOT/'data/exit_ticket_source_edges.csv', [
+- {'edge_id':f'EXIT_{i:02d}','source_node':a,'relation':r,'target_node':b,'provenance':p,'evidence':ev}
+- for i,(a,r,b,ev,p) in enumerate(exit_edges,1)
+-])
+-write_csv(ROOT/'data/weight_profiles.csv', [
+- {'profile':'balanced','alpha':0.40,'beta':0.30,'gamma':0.30},
+- {'profile':'preservation_heavy','alpha':0.70,'beta':0.15,'gamma':0.15},
+- {'profile':'coverage_heavy','alpha':0.15,'beta':0.70,'gamma':0.15},
+-])
+-print('Created',len(cases),'cases,',len([r for r in source_edges if 'edge_id' in r]),'source edges,',len([r for r in target_edges if 'edge_id' in r]),'target edges,',len(mappings),'node mappings,',len(edge_tests),'edge tests.')
++def main():
++    parser = argparse.ArgumentParser(description='Build the bundled graph CSVs.')
++    parser.add_argument('--source-only', action='store_true',
++                        help='Regenerate only Role 1 CSVs; leave other roles’ data untouched.')
++    args = parser.parse_args()
++
++    snodes = [r for r in source_edges if 'node_id' in r]
++    sedges = [r for r in source_edges if 'edge_id' in r]
++    write_csv(ROOT/'data/source_nodes.csv', snodes)
++    write_csv(ROOT/'data/source_edges.csv', sedges)
++    write_csv(ROOT/'data/exit_ticket_source_nodes.csv', exit_nodes)
++    write_csv(ROOT/'data/exit_ticket_source_edges.csv', [
++        {'edge_id':eid,'source_node':a,'relation':r,'target_node':b,'scope':'extension_view',
++         'evidence':ev,'provenance':p,'status':status}
++        for eid,a,r,b,ev,status,p in exit_edges
++    ])
++    if args.source_only:
++        print(f'Created {len(snodes)} source nodes, {len(sedges)} source edges, '
++              f'and the {len(exit_nodes)}-node/{len(exit_edges)}-edge Exit Ticket source view.')
++        return
++
++    write_csv(ROOT/'data/cases.csv', cases)
++    write_csv(ROOT/'data/target_nodes.csv', [r for r in target_edges if 'node_id' in r])
++    write_csv(ROOT/'data/target_edges.csv', [r for r in target_edges if 'edge_id' in r])
++    write_csv(ROOT/'data/mappings.csv', mappings)
++    write_csv(ROOT/'data/edge_tests.csv', edge_tests)
++    write_csv(ROOT/'data/weight_profiles.csv', [
++      {'profile':'balanced','alpha':0.40,'beta':0.30,'gamma':0.30},
++      {'profile':'preservation_heavy','alpha':0.70,'beta':0.15,'gamma':0.15},
++      {'profile':'coverage_heavy','alpha':0.15,'beta':0.70,'gamma':0.15},
++    ])
++    print('Created',len(cases),'cases,',len(sedges),'source edges,',len([r for r in target_edges if 'edge_id' in r]),'target edges,',len(mappings),'node mappings,',len(edge_tests),'edge tests.')
++
++
++if __name__ == '__main__':
++    main()

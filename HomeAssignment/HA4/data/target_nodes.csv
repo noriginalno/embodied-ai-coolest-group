@@ -1,0 +1,80 @@
+﻿case_id,node_id,label,node_type
+C01,person,person,agent
+C01,career,career trajectory,trajectory
+C01,goal,career goal,endpoint
+C01,decision,major career decision,decision_point
+C01,mentor,mentor,supporter
+C02,person,employee,agent
+C02,entry,current role,origin
+C02,career,career trajectory,trajectory
+C02,goal,promotion,endpoint
+C02,certificate,qualification,progress_marker
+C02,setback,setback,impediment
+C03,person,planner,agent
+C03,plan,plan trajectory,trajectory
+C03,outcome,project goal,endpoint
+C03,blocker,constraint,impediment
+C03,task,subgoal,milestone
+C03,team,team,supporter
+C06,patient,patient,agent
+C06,rehab,rehabilitation,trajectory
+C06,break,temporary break in sessions,temporary_pause
+C06,pain,pain flare,impediment
+C06,goal,return to violin,endpoint
+C06,clinician,clinician,supporter
+C07,group,group,social agent
+C07,individual,individual,recipient
+C07,demand,social demand,constraint
+C07,stance,stated position,state
+C07,objection,objection,counterforce
+C08,society,social demands,agent
+C08,woman,woman,recipient
+C08,offer,offer decision,state
+C08,refusal,refusal option,alternative
+C08,expectation,social expectation,constraint
+C10,accusation,accusation / suspicion,contaminant
+C10,reputation,reputation,surface
+C10,investigation,investigation,agent
+C10,inquiry,investigative process,process
+C10,record,cleared record,result
+C10,trust,public trust,extension
+C10,community,community,agent
+C11,claims,competing claims,force_source
+C11,decision,judicial decision,system
+C11,rules,legal rules,support
+C11,bias,bias,imbalance
+C11,fairness,fair treatment,balanced_state
+C11,unequal_consideration,unequal consideration,condition
+C11,equal_consideration,equal consideration,condition
+C14,advantage,wealth advantage,force_source
+C14,judgment,judicial decision,system
+C14,rules,legal rules,support
+C14,bias,bias,imbalance
+C14,wealthy_party,wealthy party,favored_party
+C14,impartiality,impartial treatment,balanced_state
+C12,salary,salary package,compensation
+C12,bonus,bonus,compensation_part
+C12,employee,employee,agent
+C12,review,performance review,process
+C12,contract,employment contract,document
+C12,employer,employer,agent
+C13,fluid2,fluid in tank,physical_agent
+C13,pressure2,measured pressure,physical_force
+C13,wall2,tank wall,boundary
+C13,tank2,tank,container
+C13,mechanic,mechanic,observer
+C04,person,employee,agent
+C04,decision,career decision point,decision_point
+C04,option_a,career direction A,alternative
+C04,option_b,career direction B,alternative
+C04,goal,career trajectory,trajectory
+C05,irina,Irina / patient,agent
+C05,rehab,rehabilitation stages,trajectory
+C05,violin,playing the violin again,endpoint
+C05,pain,increased pain,impediment
+C05,hand_injury,hand injury,cause
+C09,community,research community,group
+C09,membership,membership boundary,boundary
+C09,researcher,researcher,agent
+C09,community_member,community member,occupant
+C09,nonmember,non-member,external_entity

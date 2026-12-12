@@ -1,0 +1,15 @@
+# Results and interpretation
+
+The simulator evaluates 14 cases: 12 figurative cases, one deliberately poor mapping, and one literal-pressure control. It reports preservation (P), target coverage (Cov), non-conflict (NC), a relation-blind node-coverage baseline (B), and the weighted score H under three documented profiles.
+
+The coherent PATH → CAREER examples generally score highly because route progression, destinations, turning points, crossroads, and obstacles have target relations with comparable roles. The team’s PATH → RECOVERY examples also score highly where the rehabilitation process preserves the source structure of progress toward a goal, temporary delay, and resumption. These results should not be read as proof that every aspect of a career or recovery is literally a journey. They show that the selected relations can be aligned in the contexts represented by the graphs.
+
+The FORCE → SOCIAL PRESSURE and CONTAINER → BELONGING examples show that the same graph method can represent non-spatial target domains. The CLEANLINESS → MORAL PURITY and BALANCE → JUSTICE cases also preserve several state and process relations. The target graphs deliberately include some additional relations, such as mentoring or public trust, that the source graph does not explain. This reduces target coverage without automatically creating a contradiction.
+
+The deliberately poor CLEANLINESS → CAREER SALARY case is a useful negative comparison. Its node-only baseline is 0.6667, but its balanced graph score is 0.1500. The baseline sees several node correspondences and ignores the fact that the source relations do not transfer. The graph score penalizes the missing relation structure. The source relations are omitted rather than contradicted, so NC remains 1 while P and Cov are 0.
+
+The pressure pair illustrates a different limitation. In C08, “under pressure” is interpreted as social constraint. In C13, “pressure inside the tank” is literal and describes a physical system. C13 receives a high graph score because its physical relations align, but it is not a metaphor. C07 also illustrates a relation-level conflict: the source says force overcomes resistance, while the target edge says an objection resists the demand. This is a qualitative disagreement between structural score and metaphor status. It shows why metaphor identification and coherence evaluation must remain separate tasks.
+
+For example, C01 changes from H=0.94 under balanced weights to 0.97 under preservation-heavy weights and 0.86 under coverage-heavy weights. Changing weights changes the relative contribution of preservation, coverage, and non-conflict. The balanced profile treats them equally only in the sense of the selected 0.40/0.30/0.30 weights. The preservation-heavy and coverage-heavy profiles expose alternative modelling priorities. The three scores are therefore design choices, not discovered constants.
+
+The edge-level trace is the central output. It allows each score change to be traced to preserved, omitted, or contradicted relations instead of presenting H as an unexplained number.

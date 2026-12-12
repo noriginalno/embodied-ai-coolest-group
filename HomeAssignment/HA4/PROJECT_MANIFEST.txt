@@ -1,0 +1,34 @@
+HA4 project bundle contents
+
+Input / graph data:
+- data/cases.csv
+- data/source_nodes.csv
+- data/source_edges.csv
+- data/target_nodes.csv
+- data/target_edges.csv
+- data/mappings.csv
+- data/edge_tests.csv
+- data/weight_profiles.csv
+- data/exit_ticket_source_nodes.csv
+- data/exit_ticket_source_edges.csv
+
+Implementation / validation:
+- run_simulator.py
+- build_data.py
+- tests/test_simulator.py
+
+Outputs:
+- results/case_scores.csv
+- results/edge_level_trace.csv
+- results/run_summary.txt
+
+Documentation:
+- README.md
+- docs/interpretation.md
+- docs/limitations.md
+- docs/exit_ticket.md
+- docs/role_split.md
+
+Evaluation case count: 14 (12 figurative cases, 1 deliberately poor mapping, 1 literal-pressure control).
+Source/target graph size validation: 5-8 nodes and 4-8 typed relations per graph.
+Python dependencies: standard library only.

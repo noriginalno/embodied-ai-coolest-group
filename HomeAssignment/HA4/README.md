@@ -15,9 +15,10 @@ From this directory:
 ```bash
 python run_simulator.py
 python -B -m unittest discover -s tests -v
+python -B validate_role2_graphs.py
 ```
 
-The script validates that every case has 5–8 source and target nodes, 4–8 typed relations in each graph, explicit node mappings, and one relation test for every selected source edge. It writes `results/case_scores.csv`, `results/edge_level_trace.csv`, and `results/run_summary.txt`.
+The checked-in CSVs are the inputs for a clean run. The simulator validates graph sizes, node references, one test per selected source edge, and the mapped direction of preserved edges. It regenerates `results/case_scores.csv`, `results/edge_level_trace.csv`, and `results/run_summary.txt`.
 
 ## Input files
 
@@ -32,16 +33,16 @@ The script validates that every case has 5–8 source and target nodes, 4–8 ty
 ## Scoring definitions
 
 - **P (preservation)** = preserved selected source edges / selected source edges.
-- **Cov (target coverage)** = target edges covered by preserved mapped relations / target edges in scope.
-- **NC (non-conflict)** = 1 − conflicting correspondence tests / all tested correspondences.
+- **Cov (target coverage)** = unique in-scope target edges covered by preserved relations / target edges in scope.
+- **NC (non-conflict)** = preserved correspondences / (preserved + conflicted correspondences). Omitted source edges still count in P's denominator.
 - **H (coherence)** = αP + βCov + γNC, with α + β + γ = 1.
 - **B (baseline)** = mapped target nodes / target nodes. This baseline ignores edge relations, direction, role, and polarity.
 
-The three profiles are balanced (0.40/0.30/0.30), preservation-heavy (0.70/0.15/0.15), and coverage-heavy (0.15/0.70/0.15). All component numerators and denominators are written to the results table. Undefined zero-denominator components are not replaced with zero or one.
+The three profiles are balanced (0.40/0.30/0.30), preservation-heavy (0.70/0.15/0.15), and coverage-heavy (0.15/0.70/0.15). Edit `data/weight_profiles.csv` to adjust the profiles. The case scores report the weights used and the numerator and denominator for each ratio. A zero denominator produces `undefined`. H is `undefined` when P, Cov or NC is undefined.
 
 ## Important interpretation rule
 
-The score evaluates the quality of a supplied graph mapping. It does **not** identify metaphors. Case C13 is a literal-pressure control: the source and target physical graphs align closely and score highly, but the sentence is literal. This is an intentional limitation/counterexample, not a result to hide.
+The score measures the quality of a supplied graph mapping. The literal-pressure control C13 has the same balanced score as the figurative pressure case C08. The results and the three seminar contrasts are documented in the [interpretation](docs/interpretation.md) and [Exit Ticket](docs/exit_ticket.md).
 
 ## Evidence and provenance
 
@@ -50,8 +51,9 @@ Case-level provenance is recorded in `data/cases.csv` and on graph edges. Lectur
 ## Files
 
 - `run_simulator.py` — executable simulator.
-- `build_data.py` — reproducible builder for the supplied case/graph CSVs.
-- `tests/test_simulator.py` — input validation, zero-denominator, and weight-sum tests.
+- `build_data.py` — historical draft generator. Running it overwrites the reviewed input CSVs with draft tables.
+- `tests/test_simulator.py` — graph validation and scoring regression tests.
+- `validate_role2_graphs.py` — target graph structure and handoff checks.
 - `docs/interpretation.md` — results and qualitative discussion.
 - `docs/limitations.md` — scope and limitations.
-- `docs/exit_ticket.md` — the separate source-graph extension.
+- `docs/exit_ticket.md` — the source-graph extension and seminar results.

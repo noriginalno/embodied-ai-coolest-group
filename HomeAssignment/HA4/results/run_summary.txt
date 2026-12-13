@@ -1,22 +1,23 @@
 Cases evaluated: 14
-Weights: balanced 0.40/0.30/0.30; preservation-heavy 0.70/0.15/0.15; coverage-heavy 0.15/0.70/0.15.
+Weights (alpha/beta/gamma): balanced 0.40/0.30/0.30, preservation-heavy 0.70/0.15/0.15, coverage-heavy 0.15/0.70/0.15.
 P = preserved selected source edges / selected source edges.
 Cov = target edges covered by preserved mapped relations / target edges in scope.
-NC = 1 - conflicting correspondence tests / all tested correspondences.
+NC = preserved correspondences / (preserved + conflicted correspondences).
+H = alpha * P + beta * Cov + gamma * NC.
 B = mapped target nodes / target nodes (relation-blind baseline).
-Zero-denominator values are reported as undefined, not silently set to zero or one.
+Zero denominators and coherence scores with undefined components are reported as undefined.
 
-C01 Career turning point: P=1.0000, Cov=0.8000, NC=1.0000, B=0.8000, H_balanced=0.9400, H_preservation=0.9700, H_coverage=0.8600
-C02 On the right track: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000, H_preservation=1.0000, H_coverage=1.0000
-C03 Career roadblock: P=1.0000, Cov=0.8000, NC=1.0000, B=0.8333, H_balanced=0.9400, H_preservation=0.9700, H_coverage=0.8600
-C04 Career crossroads: P=0.7500, Cov=0.7500, NC=1.0000, B=0.8000, H_balanced=0.8250, H_preservation=0.7875, H_coverage=0.7875
-C05 Recovery as a journey: P=0.7500, Cov=0.7500, NC=1.0000, B=0.8000, H_balanced=0.8250, H_preservation=0.7875, H_coverage=0.7875
-C06 Recovery pause: P=1.0000, Cov=0.8333, NC=1.0000, B=0.8333, H_balanced=0.9500, H_preservation=0.9750, H_coverage=0.8833
-C07 Social pressure changes a position: P=0.7500, Cov=0.7500, NC=1.0000, B=1.0000, H_balanced=0.8250, H_preservation=0.7875, H_coverage=0.7875
-C08 Pressure to accept an offer: P=0.7500, Cov=0.7500, NC=1.0000, B=1.0000, H_balanced=0.8250, H_preservation=0.7875, H_coverage=0.7875
-C09 Inside the research community: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000, H_preservation=1.0000, H_coverage=1.0000
-C10 Cleared name: P=1.0000, Cov=0.8000, NC=1.0000, B=0.7143, H_balanced=0.9400, H_preservation=0.9700, H_coverage=0.8600
-C11 Balance and fair decision: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000, H_preservation=1.0000, H_coverage=1.0000
-C14 Decision tilted toward the wealthy: P=1.0000, Cov=0.8000, NC=1.0000, B=1.0000, H_balanced=0.9400, H_preservation=0.9700, H_coverage=0.8600
-C12 Deliberately poor mapping: P=0.0000, Cov=0.0000, NC=1.0000, B=0.6667, H_balanced=0.3000, H_preservation=0.1500, H_coverage=0.1500
-C13 Literal pressure in a tank: P=0.7500, Cov=0.7500, NC=1.0000, B=0.8000, H_balanced=0.8250, H_preservation=0.7875, H_coverage=0.7875
+C01 Career turning point: P=1.0000, Cov=0.8000, NC=1.0000, H_balanced=0.9400, H_preservation_heavy=0.9700, H_coverage_heavy=0.8600, B=0.8000
+C02 On the right track: P=1.0000, Cov=1.0000, NC=1.0000, H_balanced=1.0000, H_preservation_heavy=1.0000, H_coverage_heavy=1.0000, B=1.0000
+C03 Career roadblock: P=1.0000, Cov=0.8000, NC=1.0000, H_balanced=0.9400, H_preservation_heavy=0.9700, H_coverage_heavy=0.8600, B=0.8333
+C04 Career crossroads: P=0.7500, Cov=0.7500, NC=1.0000, H_balanced=0.8250, H_preservation_heavy=0.7875, H_coverage_heavy=0.7875, B=0.8000
+C05 Recovery as a journey: P=0.7500, Cov=0.7500, NC=1.0000, H_balanced=0.8250, H_preservation_heavy=0.7875, H_coverage_heavy=0.7875, B=0.8000
+C06 Recovery pause: P=1.0000, Cov=0.8333, NC=1.0000, H_balanced=0.9500, H_preservation_heavy=0.9750, H_coverage_heavy=0.8833, B=0.8333
+C07 Social pressure changes a position: P=0.7500, Cov=0.7500, NC=1.0000, H_balanced=0.8250, H_preservation_heavy=0.7875, H_coverage_heavy=0.7875, B=1.0000
+C08 Pressure to accept an offer: P=0.7500, Cov=0.7500, NC=1.0000, H_balanced=0.8250, H_preservation_heavy=0.7875, H_coverage_heavy=0.7875, B=1.0000
+C09 Inside the research community: P=1.0000, Cov=1.0000, NC=1.0000, H_balanced=1.0000, H_preservation_heavy=1.0000, H_coverage_heavy=1.0000, B=1.0000
+C10 Cleared name: P=1.0000, Cov=0.8000, NC=1.0000, H_balanced=0.9400, H_preservation_heavy=0.9700, H_coverage_heavy=0.8600, B=0.7143
+C11 Balance and fair decision: P=1.0000, Cov=1.0000, NC=1.0000, H_balanced=1.0000, H_preservation_heavy=1.0000, H_coverage_heavy=1.0000, B=1.0000
+C14 Decision tilted toward the wealthy: P=1.0000, Cov=0.8000, NC=1.0000, H_balanced=0.9400, H_preservation_heavy=0.9700, H_coverage_heavy=0.8600, B=1.0000
+C12 Deliberately poor mapping: P=0.0000, Cov=0.0000, NC=undefined, H_balanced=undefined, H_preservation_heavy=undefined, H_coverage_heavy=undefined, B=0.6667
+C13 Literal pressure in a tank: P=0.7500, Cov=0.7500, NC=1.0000, H_balanced=0.8250, H_preservation_heavy=0.7875, H_coverage_heavy=0.7875, B=0.8000

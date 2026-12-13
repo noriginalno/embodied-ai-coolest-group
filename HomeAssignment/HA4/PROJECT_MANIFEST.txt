@@ -1,34 +1,44 @@
 HA4 project bundle contents
 
-Input / graph data:
+Input and graph data
 - data/cases.csv
 - data/source_nodes.csv
 - data/source_edges.csv
 - data/target_nodes.csv
 - data/target_edges.csv
+- data/target_graph_audit.csv
 - data/mappings.csv
 - data/edge_tests.csv
 - data/weight_profiles.csv
 - data/exit_ticket_source_nodes.csv
 - data/exit_ticket_source_edges.csv
 
-Implementation / validation:
+Implementation and validation
 - run_simulator.py
-- build_data.py
 - tests/test_simulator.py
+- validate_role2_graphs.py
 
-Outputs:
+Generated outputs
 - results/case_scores.csv
 - results/edge_level_trace.csv
 - results/run_summary.txt
 
-Documentation:
+Documentation
 - README.md
+- team_status.md
 - docs/interpretation.md
 - docs/limitations.md
 - docs/exit_ticket.md
 - docs/role_split.md
+- docs/role1_handoff.md
+- docs/role2_handoff.md
+- docs/role2_mapping_review.md
 
-Evaluation case count: 14 (12 figurative cases, 1 deliberately poor mapping, 1 literal-pressure control).
-Source/target graph size validation: 5-8 nodes and 4-8 typed relations per graph.
-Python dependencies: standard library only.
+Historical draft generation
+- build_data.py
+- role1-build_data.patch
+
+The checked-in CSVs supply the 14 evaluation cases, including 12 figurative cases,
+one deliberately poor mapping and one literal-pressure control. Each case graph
+contains 5–8 nodes and 4–8 typed edges. The simulator uses the Python standard
+library.

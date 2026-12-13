@@ -1,161 +1,114 @@
-import csv
-import io
-import sys
 import unittest
-from contextlib import redirect_stdout
-from pathlib import Path
-from tempfile import TemporaryDirectory
+import sys
+import tempfile
+import csv
+import json
+import urllib.error
 from unittest.mock import patch
-
+from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import run_simulator
+try:
+    from HA4_simulator import load_data, validate, score_case, ratio, write_csv
+    import HA4_simulator as simulator
+except ImportError:
+    from run_simulator import load_data, validate, score_case, ratio, write_csv
+    import run_simulator as simulator
 
-class SimulatorTests(unittest.TestCase):
-    def run_outputs(self):
-        with TemporaryDirectory() as directory:
-            results = Path(directory)
-            with patch.object(run_simulator, 'RESULTS', results), redirect_stdout(io.StringIO()):
-                run_simulator.main()
-            with (results / 'case_scores.csv').open(encoding='utf-8-sig', newline='') as stream:
-                scores = {row['case_id']: row for row in csv.DictReader(stream)}
-            with (results / 'edge_level_trace.csv').open(encoding='utf-8-sig', newline='') as stream:
-                trace = list(csv.DictReader(stream))
-            return scores, trace, (results / 'run_summary.txt').read_text(encoding='utf-8')
-
-    def graph_inputs(self):
-        return [run_simulator.read_csv(name) for name in (
-            'cases.csv', 'source_nodes.csv', 'source_edges.csv', 'target_nodes.csv',
-            'target_edges.csv', 'mappings.csv',
-        )]
-
-    def test_denominator_zero_is_undefined(self):
-        self.assertIsNone(run_simulator.safe_ratio(0, 0))
-        self.assertEqual(run_simulator.safe_ratio(3, 4), 0.75)
-
-    def test_all_cases_and_graphs_validate(self):
-        r = run_simulator
-        r.validate_inputs(*self.graph_inputs(), r.read_csv('edge_tests.csv'))
-
+class HA4PackageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data=load_data()
+        validate(cls.data)
+    def test_fourteen_cases_including_controls(self):
+        self.assertEqual(len(self.data['cases']),14)
+        kinds=[c['case_type'] for c in self.data['cases']]
+        self.assertEqual(kinds.count('custom_domain_figurative'),12)
+        self.assertEqual(kinds.count('deliberately_poor'),1)
+        self.assertEqual(kinds.count('literal_control'),1)
+    def test_all_graphs_obey_size_and_provenance_rules(self):
+        for c in self.data['cases']:
+            for side in ('source_graph','target_graph'):
+                g=c[side]
+                self.assertTrue(5<=len(g['nodes'])<=8)
+                self.assertTrue(4<=len(g['edges'])<=8)
+                for e in g['edges']:
+                    self.assertTrue(e['evidence']); self.assertTrue(e['provenance'])
+    def test_every_source_edge_has_one_decision(self):
+        for c in self.data['cases']:
+            self.assertEqual(len(c['source_graph']['edges']),len(c['edge_decisions']))
+            self.assertEqual({e['edge_id'] for e in c['source_graph']['edges']},{d['source_edge_id'] for d in c['edge_decisions']})
+    def test_all_edge_decisions_carry_evidence_and_provenance(self):
+        for case in self.data['cases']:
+            for decision in case['edge_decisions']:
+                self.assertTrue(decision['rationale'])
+                self.assertTrue(decision['evidence'])
+                self.assertTrue(decision['provenance'])
+    def test_csv_export_uses_real_line_endings(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path=Path(temp_dir)/'rows.csv'
+            write_csv(path,[{'a':'one','b':'two'},{'a':'three','b':'four'}])
+            with path.open(encoding='utf-8-sig',newline='') as f:
+                rows=list(csv.DictReader(f))
+            self.assertEqual(len(rows),2)
+            self.assertEqual(rows[1]['a'],'three')
     def test_weight_profiles_sum_to_one(self):
-        profiles = run_simulator.validate_profiles(run_simulator.read_csv('weight_profiles.csv'))
-        self.assertEqual(set(profiles), {'balanced', 'preservation_heavy', 'coverage_heavy'})
-        for weights in profiles.values():
-            self.assertAlmostEqual(sum(weights), 1.0)
+        for p in self.data['weight_profiles']:
+            self.assertAlmostEqual(p['alpha']+p['beta']+p['gamma'],1.0)
+    def test_mappings_have_context_rationale_confidence_and_review_status(self):
+        for case in self.data['cases']:
+            for m in case['node_mappings']:
+                self.assertTrue(m['rationale']); self.assertTrue(m['context_span']); self.assertTrue(m['source'])
+                self.assertIn(m['confidence'],range(1,4))
+                self.assertEqual(m['annotator'],'authored_initial_mapping_needs_team_review')
+    def test_custom_cases_are_not_seminar_examples(self):
+        custom=[c for c in self.data['cases'] if c['case_type']=='custom_domain_figurative']
+        self.assertEqual(len(custom),12)
+        self.assertTrue(all('Original ML' in c['qualitative_note'] or 'Original NLP' in c['qualitative_note'] or 'Original ML-systems' in c['qualitative_note'] or 'Original ML operations' in c['qualitative_note'] for c in custom))
+    def test_poor_mapping_is_zero_edges_and_undefined_nc(self):
+        c=next(c for c in self.data['cases'] if c['case_type']=='deliberately_poor')
+        s=score_case(c,self.data['weight_profiles'])
+        self.assertEqual((s['P'],s['Cov'],s['NC']),('0.0000','0.0000','undefined'))
+        self.assertEqual(s['H_balanced'],'undefined')
+    def test_literal_control_can_score_high(self):
+        c=next(c for c in self.data['cases'] if c['case_type']=='literal_control')
+        s=score_case(c,self.data['weight_profiles'])
+        self.assertEqual(s['H_balanced'],'1.0000')
+        self.assertEqual(c['case_type'],'literal_control')
+    def test_conflict_is_counted_but_omission_is_not(self):
+        c=next(c for c in self.data['cases'] if c['case_id']=='C12')
+        s=score_case(c,self.data['weight_profiles'])
+        self.assertEqual(s['NC_denominator'],4)
+        self.assertEqual(s['NC_numerator'],3)
+        self.assertEqual(s['NC'],'0.7500')
+    def test_exit_ticket_is_eight_nodes_eight_edges_without_dangling_endpoints(self):
+        ex=self.data['exit_ticket']; self.assertEqual((len(ex['nodes']),len(ex['edges'])),(8,8))
+        ids={n['node_id'] for n in ex['nodes']}
+        for e in ex['edges']:
+            self.assertIn(e['source_node'],ids); self.assertIn(e['target_node'],ids)
+    def test_zero_denominator_is_undefined(self):
+        self.assertIsNone(ratio(0,0))
+    def test_framenet_match_and_successful_no_match(self):
+        records=simulator.parse_framenet_lu_index(b'<luIndex><lu ID="42" name="flow.v" POS="V" frame="Motion"/></luIndex>','application/xml')
+        self.assertEqual(simulator.match_framenet_lus(records,['flow'])[0]['frame'],'Motion')
+        self.assertEqual(simulator.match_framenet_lus(records,['unlisted']),[])
+    def test_framenet_html_response_is_a_failure(self):
+        with self.assertRaisesRegex(ValueError,'content type'):
+            simulator.parse_framenet_lu_index(b'<html>shell</html>','text/html')
+    def test_framenet_request_failure_is_recorded(self):
+        case={'case_id':'C00','resource_query_terms':['flow'],'source_graph':{'edges':[]},'edge_decisions':[],'target_graph':{'edges':[],'nodes':[]},'node_mappings':[]}
+        data={'cases':[case],'resource_lookup':{}}
+        def fake_get(url,timeout=30):
+            if url==simulator.FN_LU_INDEX: raise urllib.error.URLError('simulated unavailable')
+            return 200,'application/sparql-results+json',b'{"results":{"bindings":[]}}'
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp=Path(temp_dir)
+            with patch.object(simulator,'_http_get',side_effect=fake_get), patch.object(simulator,'HERE',temp), patch.object(simulator,'DATA_PATH',temp/'input.json'):
+                (temp/'input.json').write_text(json.dumps(data),encoding='utf-8')
+                rows=simulator.run_live_lookups(data)
+        fn=next(r for r in rows if r['resource']=='FrameNet LU Index')
+        self.assertEqual(fn['status'],'unavailable_or_error')
+        self.assertEqual(fn['result_frame'],'')
+        self.assertIn('simulated unavailable',fn['raw_result'])
 
-    def test_invalid_weight_profiles_are_rejected(self):
-        profiles = run_simulator.read_csv('weight_profiles.csv')
-        for invalid in (
-            {'alpha': '-0.1', 'beta': '0.5', 'gamma': '0.6'},
-            {'alpha': 'nan'},
-            {'alpha': '0.5'},
-            {'profile': 'coverage_heavy'},
-        ):
-            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
-                run_simulator.validate_profiles([{**profiles[0], **invalid}, *profiles[1:]])
-
-    def test_duplicate_edge_test_is_rejected(self):
-        tests = run_simulator.read_csv('edge_tests.csv')
-        with self.assertRaisesRegex(ValueError, 'exactly one relation test'):
-            run_simulator.validate_inputs(*self.graph_inputs(), [*tests, tests[0]])
-
-    def test_preserved_edge_requires_aligned_target_endpoints(self):
-        tests = run_simulator.read_csv('edge_tests.csv')
-        test = next(row for row in tests if row['source_edge_id'] == 'C13_S03')
-        test['status'] = 'preserved'
-        inputs = self.graph_inputs()
-        for target, reason in (('', 'requires a target edge'), ('C13_T03', 'mapped endpoints')):
-            with self.subTest(target=target), self.assertRaisesRegex(ValueError, reason):
-                test['target_edge_id'] = target
-                run_simulator.validate_inputs(*inputs, tests)
-
-    def test_run_scores_contrasts_and_writes_complete_trace(self):
-        scores, trace, summary = self.run_outputs()
-        self.assertEqual(len(scores), 14)
-        self.assertEqual(len(trace), 58)
-        self.assertEqual(len({row['source_edge_id'] for row in trace}), 58)
-        metrics = ('P', 'Cov', 'NC', 'B_node_coverage_baseline', 'H_balanced',
-                   'H_preservation_heavy', 'H_coverage_heavy')
-        expected = {
-            'C01': ('1.0000', '0.8000', '1.0000', '0.8000', '0.9400', '0.9700', '0.8600'),
-            'C02': ('1.0000', '1.0000', '1.0000', '1.0000', '1.0000', '1.0000', '1.0000'),
-            'C08': ('0.7500', '0.7500', '1.0000', '1.0000', '0.8250', '0.7875', '0.7875'),
-            'C12': ('0.0000', '0.0000', 'undefined', '0.6667', 'undefined', 'undefined', 'undefined'),
-            'C13': ('0.7500', '0.7500', '1.0000', '0.8000', '0.8250', '0.7875', '0.7875'),
-        }
-        for case, values in expected.items():
-            with self.subTest(case=case):
-                self.assertEqual(tuple(scores[case][metric] for metric in metrics), values)
-        self.assertEqual(scores['C12']['NC_numerator_nonconflicting_tests'], '0')
-        self.assertEqual(scores['C12']['NC_denominator_tested_correspondences'], '0')
-        self.assertEqual(scores['C08']['NC_denominator_tested_correspondences'], '3')
-        self.assertIn('C12 Deliberately poor mapping: P=0.0000, Cov=0.0000, NC=undefined', summary)
-
-    def test_nc_counts_conflicts_and_excludes_omissions_with_candidate_targets(self):
-        read_csv = run_simulator.read_csv
-        tests = read_csv('edge_tests.csv')
-        by_source = {row['source_edge_id']: row for row in tests}
-        by_source['C08_S03']['status'] = 'conflicted'
-        by_source['C08_S04']['target_edge_id'] = 'C08_T03'
-        with patch.object(run_simulator, 'read_csv',
-                          side_effect=lambda name: tests if name == 'edge_tests.csv' else read_csv(name)):
-            scores, _, _ = self.run_outputs()
-        score = scores['C08']
-        self.assertEqual(score['NC_numerator_nonconflicting_tests'], '2')
-        self.assertEqual(score['NC_denominator_tested_correspondences'], '3')
-        self.assertEqual(score['NC'], '0.6667')
-        self.assertEqual(score['H_balanced'], '0.5500')
-
-    def test_scope_and_unique_target_coverage(self):
-        read_csv = run_simulator.read_csv
-        source_edges = read_csv('source_edges.csv')
-        source_edges.append({
-            **next(row for row in source_edges if row['edge_id'] == 'C02_S02'),
-            'edge_id': 'C02_S06',
-            'relation': 'advances_along',
-        })
-        next(row for row in source_edges if row['edge_id'] == 'C08_S04')['scope'] = 'unselected'
-        target_edges = read_csv('target_edges.csv')
-        next(row for row in target_edges if row['edge_id'] == 'C08_T01')['scope'] = 'out_of_scope'
-        tests = [row for row in read_csv('edge_tests.csv') if row['source_edge_id'] != 'C08_S04']
-        tests.append({
-            **next(row for row in tests if row['source_edge_id'] == 'C02_S02'),
-            'source_edge_id': 'C02_S06',
-        })
-        inputs = {'source_edges.csv': source_edges, 'target_edges.csv': target_edges, 'edge_tests.csv': tests}
-        with patch.object(run_simulator, 'read_csv',
-                          side_effect=lambda name: inputs[name] if name in inputs else read_csv(name)):
-            scores, _, _ = self.run_outputs()
-        self.assertEqual(scores['C02']['P_numerator_preserved_edges'], '6')
-        self.assertEqual(scores['C02']['Cov_numerator_covered_target_edges'], '5')
-        self.assertEqual(scores['C08']['P_denominator_selected_source_edges'], '3')
-        self.assertEqual(scores['C08']['Cov_denominator_target_edges_in_scope'], '3')
-        self.assertEqual(scores['C08']['Cov_numerator_covered_target_edges'], '2')
-
-    def test_custom_weight_profile_is_used_in_outputs(self):
-        read_csv = run_simulator.read_csv
-        profiles = read_csv('weight_profiles.csv')
-        profiles[0] = {'profile': 'custom', 'alpha': '0.225', 'beta': '0.475', 'gamma': '0.3'}
-        with patch.object(run_simulator, 'read_csv',
-                          side_effect=lambda name: profiles if name == 'weight_profiles.csv' else read_csv(name)):
-            scores, _, summary = self.run_outputs()
-        self.assertEqual(scores['C01']['weights_custom'], '0.225/0.475/0.30')
-        self.assertEqual(scores['C01']['H_custom'], '0.9050')
-        self.assertIn('custom 0.225/0.475/0.30', summary)
-
-    def test_exit_ticket_graph_has_no_dangling_nodes(self):
-        nodes = {r['node_id'] for r in run_simulator.read_csv('exit_ticket_source_nodes.csv')}
-        edges = run_simulator.read_csv('exit_ticket_source_edges.csv')
-        self.assertTrue({'S05','S06','S07','S08'} <= nodes)
-        for e in edges:
-            self.assertIn(e['source_node'], nodes)
-            self.assertIn(e['target_node'], nodes)
-
-    def test_twelve_figurative_cases_plus_two_contrasts(self):
-        cases = run_simulator.read_csv('cases.csv')
-        figurative = [c for c in cases if c['case_type'] not in {'context_shift_literal_control', 'deliberately_poor'}]
-        self.assertGreaterEqual(len(figurative), 12)
-        self.assertEqual(len(cases), 14)
-
-if __name__ == '__main__':
-    unittest.main()
+if __name__=='__main__': unittest.main(verbosity=2)

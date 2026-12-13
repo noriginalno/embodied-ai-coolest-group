@@ -1,10 +1,9 @@
-# Limitations
+﻿# Limitations
 
-1. The 14 compact cases and their graphs are manually authored. Scores depend on the chosen context, nodes, relations, scope and mappings. The sample supports a seminar comparison, with no estimate of population-level accuracy.
-2. The simulator checks whether a preserved pair's endpoints align in the declared direction. Analysts still judge the semantic relation, roles, polarity and whether the context supports the comparison. Independent annotation could produce different graphs or decisions.
-3. Structural fit alone cannot establish metaphor status. The literal C13 and figurative C08 have identical balanced H. The cases use different physical source subgraphs, so the pair cannot isolate the effect of context while holding the graph fixed.
-4. The node baseline measures distinct mapped target nodes and ignores relation structure and confidence. C12 reaches 4/6 through deliberately weak associations while preserving zero edges.
-5. In-scope target extensions lower Cov when uncovered. Source omissions lower P and leave the NC denominator unchanged. All 13 cases with tested pairs have NC = 1.0000 because there are no reviewed conflicts. A synthetic conflict test checks the arithmetic, with no empirical conflict comparison in this dataset.
-6. C12 has zero tested correspondence pairs. NC and all H profiles are therefore undefined. Comparisons involving C12 can use its reported P, Cov and B separately.
-7. The three weight profiles express different priorities. Their effect depends on the case, and the exercise does not estimate optimal weights.
-8. The team PDF provides the career and recovery graphs. The other metaphor families and the two contrast controls are authored seminar cases.
+1. The 12 core expressions were authored for an ML/software-engineering domain, but the corpus is small and not representative of metaphor use across the field.
+2. Source and target graphs, mappings and edge judgements are manually authored first-pass annotations. Independent/team review is required; confidence values are not inter-annotator reliability estimates.
+3. ImageSchemaNet lookups produced 13 HTTP 200 no-match responses and one HTTP 400 error. FrameNet lookups were verified on 2026-12-13 through the official mirror's static `luIndex.xml` (HTTP 200, application/xml; 13,686 LUs). All 14 cases have at least one exact LU lemma match; unmatched terms are recorded per case. These lexical matches do not validate the authored mappings.
+4. H is sensitive to graph scope, node correspondences, selected edges and weights. Three weight profiles expose but do not solve this dependence.
+5. NC excludes omissions and is undefined when there are no preserved or conflicted correspondences. This separates missing evidence from actual contradiction.
+6. Structural coherence is not a metaphor classifier. The literal control can score highly; context and domain interpretation remain necessary.
+7. The conflict example is a designed stress test. Its conflict label should be checked by an independent annotator. Mapping review is outstanding, so this dataset is a draft and is not ready to claim final verification.

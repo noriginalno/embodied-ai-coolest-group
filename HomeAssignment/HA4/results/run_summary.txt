@@ -1,23 +1,21 @@
 Cases evaluated: 14
-Weights (alpha/beta/gamma): balanced 0.40/0.30/0.30, preservation-heavy 0.70/0.15/0.15, coverage-heavy 0.15/0.70/0.15.
 P = preserved selected source edges / selected source edges.
-Cov = target edges covered by preserved mapped relations / target edges in scope.
-NC = preserved correspondences / (preserved + conflicted correspondences).
+Cov = unique in-scope target edges covered by preserved relations / target edges in scope.
+NC = preserved correspondences / (preserved + conflicted correspondences); omissions excluded.
 H = alpha * P + beta * Cov + gamma * NC.
-B = mapped target nodes / target nodes (relation-blind baseline).
-Zero denominators and coherence scores with undefined components are reported as undefined.
-
-C01 Career turning point: P=1.0000, Cov=0.8000, NC=1.0000, H_balanced=0.9400, H_preservation_heavy=0.9700, H_coverage_heavy=0.8600, B=0.8000
-C02 On the right track: P=1.0000, Cov=1.0000, NC=1.0000, H_balanced=1.0000, H_preservation_heavy=1.0000, H_coverage_heavy=1.0000, B=1.0000
-C03 Career roadblock: P=1.0000, Cov=0.8000, NC=1.0000, H_balanced=0.9400, H_preservation_heavy=0.9700, H_coverage_heavy=0.8600, B=0.8333
-C04 Career crossroads: P=0.7500, Cov=0.7500, NC=1.0000, H_balanced=0.8250, H_preservation_heavy=0.7875, H_coverage_heavy=0.7875, B=0.8000
-C05 Recovery as a journey: P=0.7500, Cov=0.7500, NC=1.0000, H_balanced=0.8250, H_preservation_heavy=0.7875, H_coverage_heavy=0.7875, B=0.8000
-C06 Recovery pause: P=1.0000, Cov=0.8333, NC=1.0000, H_balanced=0.9500, H_preservation_heavy=0.9750, H_coverage_heavy=0.8833, B=0.8333
-C07 Social pressure changes a position: P=0.7500, Cov=0.7500, NC=1.0000, H_balanced=0.8250, H_preservation_heavy=0.7875, H_coverage_heavy=0.7875, B=1.0000
-C08 Pressure to accept an offer: P=0.7500, Cov=0.7500, NC=1.0000, H_balanced=0.8250, H_preservation_heavy=0.7875, H_coverage_heavy=0.7875, B=1.0000
-C09 Inside the research community: P=1.0000, Cov=1.0000, NC=1.0000, H_balanced=1.0000, H_preservation_heavy=1.0000, H_coverage_heavy=1.0000, B=1.0000
-C10 Cleared name: P=1.0000, Cov=0.8000, NC=1.0000, H_balanced=0.9400, H_preservation_heavy=0.9700, H_coverage_heavy=0.8600, B=0.7143
-C11 Balance and fair decision: P=1.0000, Cov=1.0000, NC=1.0000, H_balanced=1.0000, H_preservation_heavy=1.0000, H_coverage_heavy=1.0000, B=1.0000
-C14 Decision tilted toward the wealthy: P=1.0000, Cov=0.8000, NC=1.0000, H_balanced=0.9400, H_preservation_heavy=0.9700, H_coverage_heavy=0.8600, B=1.0000
-C12 Deliberately poor mapping: P=0.0000, Cov=0.0000, NC=undefined, H_balanced=undefined, H_preservation_heavy=undefined, H_coverage_heavy=undefined, B=0.6667
-C13 Literal pressure in a tank: P=0.7500, Cov=0.7500, NC=1.0000, H_balanced=0.8250, H_preservation_heavy=0.7875, H_coverage_heavy=0.7875, B=0.8000
+B = unique mapped target nodes / target nodes (relation-blind baseline).
+Zero denominators are reported as undefined.
+C01 Queue as a bottleneck: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000
+C02 Fine-tuning as a path: P=0.7500, Cov=0.7500, NC=1.0000, B=1.0000, H_balanced=0.8250
+C03 Validation split as a boundary: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000
+C04 Feature encoder as support: P=0.7500, Cov=0.7500, NC=1.0000, B=1.0000, H_balanced=0.8250
+C05 Retrieval system as a whole: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000
+C06 Rare classes at the periphery: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000
+C07 Deployment gate as a blockage: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000
+C08 Experiment roadmap as a path: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000
+C09 Privacy filter as a container boundary: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000
+C10 Monitoring as an anchor: P=0.7500, Cov=0.7500, NC=1.0000, B=1.0000, H_balanced=0.8250
+C11 Tokenizer as a component: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000
+C12 Attention map and the margins: P=0.7500, Cov=0.7500, NC=0.7500, B=1.0000, H_balanced=0.7500
+C13 Deliberately poor cleanliness mapping: P=0.0000, Cov=0.0000, NC=undefined, B=0.8000, H_balanced=undefined
+C14 Literal pressure control: P=1.0000, Cov=1.0000, NC=1.0000, B=1.0000, H_balanced=1.0000

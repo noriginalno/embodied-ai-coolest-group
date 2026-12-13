@@ -15,18 +15,66 @@ The draft had 12 nodes and 13 edges. The revised view keeps the traveller `S02`,
 
 Use [`exit_ticket_source_nodes.csv`](../data/exit_ticket_source_nodes.csv) and [`exit_ticket_source_edges.csv`](../data/exit_ticket_source_edges.csv) for the extension view. `scope=extension_view` distinguishes these structural examples from the per-case `selected` scoring edges. Each edge has evidence, a source and an `existing` or `exit_ticket_addition` status. “Stop” is taken as a temporary pause, not necessarily planned, long or overnight. “Fork” is taken as a junction with two available routes, distinct from a bend. These are modelling assumptions from the team brief, not claims about the unverified shared-chat page.
 
-## Use the existing simulator for the three contrast conditions
+## Seminar comparison
 
-After applying this update, run `python run_simulator.py` from the team's integrated draft project root and use `results/case_scores.csv` and `results/edge_level_trace.csv`. The simulator is not part of this Role 1 directory. It scores the existing per-case source and target graphs, **not** the extension-only CSVs. For seminar review, use these rows from the same run:
+The simulator scores the case graphs. The compact eight-node PATH view above supplies the separate source extension. Each ratio below shows its numerator and denominator. H profiles use weights in P/Cov/NC order.
 
-| Condition | Existing case(s) | What to check in the trace |
+| Case | P | Cov | NC | B | H balanced 0.40/0.30/0.30 | H preservation 0.70/0.15/0.15 | H coverage 0.15/0.70/0.15 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| C02 coherent PATH → CAREER | 5/5 | 5/5 | 5/5 | 6/6 | 1.0000 | 1.0000 | 1.0000 |
+| C12 deliberately poor CLEANLINESS → CAREER SALARY | 0/4 | 0/4 | 0/0 (undefined) | 4/6 | undefined | undefined | undefined |
+| C08 figurative pressure | 3/4 | 3/4 | 3/3 | 5/5 | 0.8250 | 0.7875 | 0.7875 |
+| C13 literal pressure | 3/4 | 3/4 | 3/3 | 4/5 | 0.8250 | 0.7875 | 0.7875 |
+
+[Case scores](../results/case_scores.csv) · [Edge trace](../results/edge_level_trace.csv) · [Source nodes](../data/source_nodes.csv) · [Target nodes](../data/target_nodes.csv) · [Node mappings](../data/mappings.csv)
+
+### C02 — Coherent career path
+
+“She is on the right track for promotion.” Her current work advances her career toward promotion. The traveller maps to the employee, the starting point to the current role, the route to the career trajectory, the destination to promotion, the milestone to the qualification, and the obstacle to the setback.
+
+| Source relation | Target relation | Outcome |
 |---|---|---|
-| Coherent PATH → CAREER | `C02` | The route, destination, obstacle and milestone have target counterparts; compare progress along the route with progress toward promotion. |
-| Deliberately poor CLEANLINESS → CAREER SALARY | `C12` | The same physical source graph as `C10` yields no relation match for salary. Node overlap may still be nonzero. No tested pair is not evidence of non-conflict. |
-| Context shift for “pressure” | `C08` figurative; `C13` literal | The offer sentence licenses a social-demand constraining a choice. The tank sentence licenses physical pressure and measurement, not a constrained decision. The draft uses different physical subgraphs, so a score difference alone does not isolate a context effect. |
+| S01 `traveller —starts_at→ origin` | T01 `person —begins_at→ entry` | Preserved |
+| S02 `traveller —traverses→ route` | T02 `person —progresses_through→ career` | Preserved |
+| S03 `route —leads_to→ goal` | T03 `career —leads_to→ goal` | Preserved |
+| S04 `marker —marks_progress_on→ route` | T04 `certificate —marks_progress_on→ career` | Preserved |
+| S05 `obstacle —hinders→ route` | T05 `setback —hinders→ career` | Preserved |
 
-For each condition show context and intended inference, the two graphs, node/edge alignment, `P`, `Cov`, `NC` with their counts, `H` under the three weight profiles and the relation-blind baseline `B`. Use the same scoring rules. Review the flagged annotations and the `NC` denominator before treating draft scores as final (see [Role 1 handoff](role1_handoff.md)).
+### C12 — Deliberately poor cleanliness mapping
 
-**Counterexample candidate for peer review.** The unchanged draft scores `C13` at `P=4/4`, `Cov=4/4`, `NC=4/4` and `H=1.0000` with the balanced weights `(0.40, 0.30, 0.30)`. We would not judge every relation preserved: `C13_S03` says a gauge measures pressure, while `C13_T03` says a mechanic checks it, and the node map has no counterpart for the gauge. The issue is the unsupported alignment, not the literal use of “pressure”. Keep the original result visible next to this critique.
+“A clean salary package was discussed at the review.” The topic is compensation. The imposed cleanliness mapping yields no supported inference about the salary package. Its node-only associations are `surface → salary`, `stain → bonus`, `cleaning → review` and `clean_surface → contract`, all at confidence 1.
 
-> Our score is most likely to fail when an instrument is treated as equivalent to its observer, because the simulator can count a relation as preserved even when a participant is not aligned.
+| Source relation | Outcome |
+|---|---|
+| S01 `stain —marks→ surface` | Omitted |
+| S02 `stain —contaminates→ surface` | Omitted |
+| S03 `cleaner —removes→ stain` | Omitted |
+| S04 `cleaning —restores→ clean_surface` | Omitted |
+
+The four uncovered target relations are T01 `employer —pays→ salary`, T02 `bonus —supplements→ salary`, T03 `review —evaluates→ employee` and T04 `contract —specifies→ salary`.
+
+### C08 and C13 — Context shift for “pressure”
+
+**C08.** “She is under pressure to accept the offer.” Social expectations constrain the decision, and refusal remains possible. The node alignments are `force_source → society`, `person → woman`, `pressure → expectation`, `choice → offer` and `resistance → refusal`.
+
+| Source relation | Target relation | Outcome |
+|---|---|---|
+| S01 `force_source —exerts_pressure_on→ person` | T01 `society —pressures→ woman` | Preserved |
+| S02 `pressure —constrains→ choice` | T02 `expectation —constrains→ offer` | Preserved |
+| S03 `person —resists→ pressure` | T04 `woman —resists→ expectation` | Preserved |
+| S04 `pressure —requires_greater_counterforce→ resistance` | — | Omitted |
+
+Target extension T03 `woman —may_reject→ offer` remains uncovered. The eventual response is unspecified.
+
+**C13.** “The mechanic checked the pressure inside the tank.” Pressure is a measurable physical condition. The node alignments are `fluid → fluid2`, `pressure → pressure2`, `wall → wall2` and `tank → tank2`.
+
+| Source relation | Target relation | Outcome |
+|---|---|---|
+| S01 `fluid —exerts_force_on→ wall` | T01 `fluid2 —exerts_pressure_on→ wall2` | Preserved |
+| S02 `pressure —acts_on→ wall` | T02 `pressure2 —acts_on→ wall2` | Preserved |
+| S03 `gauge —measures→ pressure` | — | Omitted |
+| S04 `tank —contains→ fluid` | T04 `tank2 —contains→ fluid2` | Preserved |
+
+Target extension T03 `mechanic —checks→ pressure2` remains uncovered. The gauge is an instrument, and the mechanic is the observer.
+
+**Counterexample.** The original draft gave C13 balanced H = 1.0000 after counting the gauge-to-mechanic comparison. Fixing the alignment lowers H to 0.8250, which matches the figurative C08. A high score can reflect the structural fit of a literal sentence. [Draft-score analysis](interpretation.md#c13-and-the-draft-score)
